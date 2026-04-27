@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Company Applications</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='company/company.css') }}">
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div>
+        <strong>Placement Portal</strong><br>
+        <small>Company Dashboard</small>
+    </div>
+
+    <div class="topbar-right">
+        <div>{{ company.name }}</div>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- PAGE LAYOUT -->
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Navigation</h3>
+        <a href="/company/dashboard">Dashboard</a>
+        <a href="/company/placement-drives">Placement Drives</a>
+        <a href="/company/applications" class="active">Applications</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <div class="content-header">
+            <h2>Applications</h2>
+        </div>
+
+        <div class="card-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Department</th>
+                        <th>CGPA</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Resume</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for app in apps %}
+                <tr>
+                    <td>{{ app.student.user.name }}</td>
+                    <td>{{ app.student.branch }}</td>
+                    <td>{{ app.student.cgpa }}</td>
+
+                    <td>
+                        {% if app.status == "applied" %}
+                            <span class="status-pill applied">Applied</span>
+                        {% elif app.status == "shortlisted" %}
+                            <span class="status-pill shortlisted">Shortlisted</span>
+                        {% elif app.status == "selected" %}
+                            <span class="status-pill selected">Selected</span>
+                        {% elif app.status == "rejected" %}
+                            <span class="status-pill rejected">Rejected</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="action-group">
+                            {% if app.status == "applied" %}
+                                <a href="{{ url_for('company.update_application_status', app_id=app.id, status='shortlisted') }}"
+                                   class="btn-action shortlist">Shortlist</a>
+
+                                <a href="{{ url_for('company.update_application_status', app_id=app.id, status='rejected') }}"
+                                   class="btn-action reject">Reject</a>
+
+                            {% elif app.status == "shortlisted" %}
+                                <a href="{{ url_for('company.update_application_status', app_id=app.id, status='selected') }}"
+                                   class="btn-action select">Select</a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <td>
+                        {% if app.student.resume %}
+                            <a href="{{ url_for('static',
+                                filename='uploads/resumes/' + app.student.resume) }}"
+                            target="_blank"
+                            class="btn-action btn-shortlist">
+                            View
+                            </a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No applications yet
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(f => {
+        f.style.opacity = '0';
+        setTimeout(() => f.remove(), 400);
+    });
+}, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Portal | Login</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-card {
+            max-width: 1000px;
+            margin: 60px auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .left-panel {
+            background: linear-gradient(180deg, #2563eb, #1e40af);
+            color: white;
+            padding: 60px;
+        }
+
+        .right-panel {
+            padding: 50px;
+            background: #fff;
+        }
+
+        .role-box {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .role-box.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .sign-btn {
+            background: #2563eb;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+        }
+        .btn-outline-primary {
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-outline-success {
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .sign-btn:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+<div class="login-card row g-0">
+    
+    <!-- LEFT -->
+    <div class="col-md-6 left-panel">
+        <h3 class="mb-3">🎓 Placement Portal</h3>
+        <p class="mb-4">Institute Recruitment System</p>
+
+        <h4>Welcome to Our Campus Placement Portal</h4>
+        <p class="mt-3">
+            Connecting students with top companies for successful career placements.
+        </p>
+
+        <ul class="mt-4">
+            <li>For Students – Apply & track applications</li>
+            <li>For Companies – Manage drives & applicants</li>
+            <li>For Admin – Control entire placement process</li>
+        </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-6 right-panel">
+        <h3>Sign In</h3>
+        <p class="text-muted">Select your role to continue</p>
+
+        <form method="POST">
+
+            <!-- ROLE -->
+            <input type="hidden" name="role" id="role" value="student">
+
+            <div class="role-box active" onclick="selectRole('student', this)">
+                <strong>Student</strong><br>
+                <small>Access placement drives & applications</small>
+            </div>
+
+            <div class="role-box" onclick="selectRole('company', this)">
+                <strong>Company</strong><br>
+                <small>Manage recruitment drives</small>
+            </div>
+
+            <div class="role-box" onclick="selectRole('admin', this)">
+                <strong>Admin</strong><br>
+                <small>Institute placement management</small>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mt-4">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mt-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <!-- BUTTON -->
+            <button class="btn btn-primary w-100 mt-4 sign-btn" id="loginBtn">
+                Sign In as Student
+            </button>
+
+            <div class="text-center mt-4">
+                <p class="mb-2 text-muted">Don’t have an account?</p>
+
+                <div class="d-grid gap-2">
+                    <a href="/register/student" class="btn btn-outline-primary">
+                        Register as Student
+                    </a>
+
+                    <a href="/register/company" class="btn btn-outline-success">
+                        Register as Company
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function selectRole(role, el) {
+        document.getElementById("role").value = role;
+        document.getElementById("loginBtn").innerText = "Sign In as " + role.charAt(0).toUpperCase() + role.slice(1);
+
+        document.querySelectorAll(".role-box").forEach(box => box.classList.remove("active"));
+        el.classList.add("active");
+    }
+    setTimeout(() => {
+        document.querySelectorAll('.flash').forEach(flash => {
+        flash.style.opacity = '0';
+        flash.style.transform = 'translateX(20px)';
+        setTimeout(() => flash.remove(), 500);
+        });
+    }, 3000);
+</script>
+
+</body>
+</html>

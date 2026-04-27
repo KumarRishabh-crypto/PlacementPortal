@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Company Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='company/company.css') }}">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+</head>
+<body>
+{% include "common/_flash.html" %}
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="logo">
+        <span class="icon">🏢</span>
+        <div>
+            <h1>Placement Portal</h1>
+            <p>Company Dashboard</p>
+        </div>
+    </div>
+
+    <div class="user">
+        <div>
+            <strong>{{ company.name }}</strong>
+            <p>Company</p>
+        </div>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Navigation</h3>
+        <a class="active">Dashboard</a>
+        <a href="/company/placement-drives">Placement Drives</a>
+        <a href="/company/applications">Applications</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="content">
+
+        <!-- WELCOME CARD -->
+        <div class="welcome-card">
+            <h2>Welcome back!</h2>
+            <p>Manage your recruitment drives and applications</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <h2>Total Drives Created</h2>
+                <p class="stat-number">{{ total_drives }}</p>
+                <span>✔ Active</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>Total Applications</h2>
+                <p class="stat-number">{{ total_apps }}</p>
+                <span>✔ Active</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>Selected Students</h2>
+                <p class="stat-number">{{ selected }}</p>
+                <span>✔ Active</span>
+            </div>
+        </div>
+
+        <!-- DRIVES -->
+        <div class="drives">
+            <h3>Your Placement Drives</h3>
+
+            {% for drive in company.drives %}
+            <div class="drive-card">
+                <div>
+                    <h4>{{ drive.job_title }}</h4>
+                    <p>{{ drive.eligibility }}</p>
+                    <small>Deadline: {{ drive.deadline }}</small>
+                </div>
+                <span class="badge">{{ drive.status }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(20px)';
+      setTimeout(() => flash.remove(), 500);
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>

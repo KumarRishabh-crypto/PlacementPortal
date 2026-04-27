@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div>
+        <strong>Placement Portal</strong><br>
+        <small>Admin Dashboard</small>
+    </div>
+    <div>
+        Admin User
+        <a href="/logout" class="logout-btn ms-3">Logout</a>
+    </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="/admin/dashboard" class="active">Dashboard</a>
+        <a href="/admin/companies">Companies</a>
+        <a href="/admin/students">Students</a>
+        <a href="/admin/placement-drives">Placement Drives</a>
+        <a href="/admin/applications">Applications</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <span class="icon">👨‍🎓</span>
+                <div>
+                    <small>Total Students</small>
+                    <h2>{{ total_students }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card blue">
+                <span class="icon">🏢</span>
+                <div>
+                    <small>Total Companies</small>
+                    <h2>{{ total_companies }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card green">
+                <span class="icon">📄</span>
+                <div>
+                    <small>Placement Drives</small>
+                    <h2>{{ total_drives }}</h2>
+                </div>
+            </div>
+
+            <div class="stat-card orange">
+                <span class="icon">📨</span>
+                <div>
+                    <small>Applications</small>
+                    <h2>{{ total_applications }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- PENDING -->
+        <div class="pending-grid">
+
+            <div class="card-box">
+                <h6 class="section-title purple">
+                    Pending Company Approvals ({{ pending_companies|length }})
+                </h6>
+
+                {% for c in pending_companies %}
+                <div class="border rounded p-2 mb-2 d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ c.company_name }}</strong><br>
+                        <small>{{ c.hr_email }}</small>
+                    </div>
+
+                    <div>
+                        <a href="/admin/company/approve/{{ c.id }}" class="btn btn-success btn-sm me-1">✓</a>
+                        <a href="/admin/company/reject/{{ c.id }}" class="btn btn-danger btn-sm">✕</a>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">No pending companies</p>
+                {% endfor %}
+            </div>
+
+            <div class="card-box">
+                <h6 class="section-title orange">
+                    Pending Drive Approvals ({{ pending_drives|length }})
+                </h6>
+
+                {% for drive, company in pending_drives %}
+                <div class="border rounded p-2 mb-2 d-flex justify-content-between">
+                    <div>
+                        <strong>{{ drive.job_title }}</strong><br>
+                        <small>{{ company.company_name }}</small>
+                    </div>
+
+                    <div>
+                        <a href="/admin/drive/{{ drive.id }}/approve" class="btn btn-success btn-sm">✓</a>
+                        <a href="/admin/drive/{{ drive.id }}/reject" class="btn btn-danger btn-sm">✕</a>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">No pending drives</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <!-- RECENT STATS -->
+        <div class="card-box">
+            <h5>Recent Statistics</h5>
+            <div class="row mt-3 text-center">
+                <div class="col-md-4">
+                    <h3>{{ new_applications }}</h3>
+                    <small>New Applications</small>
+                </div>
+                <div class="col-md-4">
+                    <h3>{{ shortlisted }}</h3>
+                    <small>Shortlisted</small>
+                </div>
+                <div class="col-md-4">
+                    <h3>{{ selected }}</h3>
+                    <small>Selected</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+        flash.style.opacity = '0';
+        flash.style.transform = 'translateX(20px)';
+        setTimeout(() => flash.remove(), 500);
+    });
+}, 3000);
+</script>
+</body>
+</html>

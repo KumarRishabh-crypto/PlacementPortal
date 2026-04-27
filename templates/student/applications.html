@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Applications | Student</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='student/student.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div>
+        <strong>Placement Portal</strong>
+        <small>Student Dashboard</small>
+    </div>
+
+    <div>
+        <strong>{{ user.name }}</strong><br>
+        <small>Student</small>
+    </div>
+</div>
+
+<!-- ✅ FIXED FLEX LAYOUT -->
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h6>Navigation</h6>
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/student/drives">Placement Drives</a>
+        <a href="/student/applications" class="active">My Applications</a>
+        <a href="/student/profile">Profile</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <div class="card-box">
+            <h4 class="mb-4">My Applications</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for app, drive, company in applications %}
+                    <tr>
+                        <td><strong>{{ company.company_name }}</strong></td>
+                        <td>{{ drive.job_title }}</td>
+                        <td>{{ app.applied_at.strftime("%d/%m/%Y") }}</td>
+                        <td>
+                            <span class="status {{ app.status }}">
+                                {{ app.status|capitalize }}
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            No applications found
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</div>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(20px)';
+      setTimeout(() => flash.remove(), 500);
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>

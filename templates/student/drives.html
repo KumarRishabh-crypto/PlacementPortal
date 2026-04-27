@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Drives | Student</title>
+    <!-- 
+    <link rel="stylesheet" href="{{ url_for('static', filename='student/student.css') }}"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='student/student.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <strong>Placement Portal</strong>
+    <small>Student Dashboard</small>
+  </div>
+  <div>
+    {{ user.name }}<br>
+    <small>Student</small>
+  </div>
+</div>
+
+<div class="page">
+
+  <aside class="sidebar">
+    <h3>Navigation</h3>
+    <a href="/student/dashboard">Dashboard</a>
+    <a href="/student/drives" class="active">Placement Drives</a>
+    <a href="/student/applications">My Applications</a>
+    <a href="/student/profile">Profile</a>
+  </aside>
+
+  <main class="content">
+    <h3 class="mb-4">Available Placement Drives</h3>
+
+    {% for drive, company in drives %}
+      <div class="card-box card-drive">
+
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h3>{{ drive.job_title }}</h3>
+            <p class="text-muted mb-1"><strong>{{ company.company_name }}</strong></p>
+          </div>
+
+          {% if drive.id in applied_drive_ids %}
+            <span class="badge-applied">Applied</span>
+          {% endif %}
+        </div>
+
+        <p class="mt-2">{{ drive.description }}</p>
+
+        <p><strong>Eligibility:</strong> {{ drive.eligibility }}</p>
+        <p><strong>Min CGPA</strong> {{ drive.min_cgpa }}</p>
+        <p><strong>Deadline:</strong> {{ drive.deadline.strftime('%d %b %Y') }}</p>
+
+        {% if drive.id in applied_drive_ids %}
+          <button class="btn apply-disabled w-100" disabled>Already Applied</button>
+        {% else %}
+          <form method="POST" action="/student/apply/{{ drive.id }}">
+            <button class="btn btn-primary w-100">Apply Now</button>
+          </form>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  </main>
+
+</div>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(20px)';
+      setTimeout(() => flash.remove(), 500);
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>

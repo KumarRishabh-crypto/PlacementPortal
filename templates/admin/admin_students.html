@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin – Student Management</title>
+    <link rel="stylesheet" href="/static/admin/admin_student.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+</head>
+<body>
+{% include "common/_flash.html" %}
+<!-- TOP BAR -->
+<div class="topbar d-flex justify-content-between align-items-center">
+    <div>
+        <strong>Placement Portal</strong><br>
+        <small>Admin Dashboard</small>
+    </div>
+    <div>
+        Admin User
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="/admin/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/admin/companies" class="nav-btn">Companies</a>
+        <a href="/admin/students" class="nav-btn active">Students</a>
+        <a href="/admin/placement-drives" class="nav-btn">Placement Drives</a>
+        <a href="/admin/applications" class="nav-btn">Applications</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h2>Student Management</h2>
+
+        <input class="search" type="text" placeholder="Search by name, roll number, or email...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>STUDENT ID</th>
+                    <th>NAME</th>
+                    <th>DEPARTMENT</th>
+                    <th>CGPA</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student, user in students %}
+                <tr>
+                    <td>{{ student.roll_no }}</td>
+
+                    <td>
+                        <strong>{{ user.name }}</strong><br>
+                        <small>{{ user.email }}</small>
+                    </td>
+
+                    <td>
+                        {{ student.branch }}<br>
+                        <small>Year: {{ student.year }}</small>
+                    </td>
+
+                    <td>
+                        <span class="cgpa
+                        {% if student.cgpa >= 8.5 %}good
+                        {% elif student.cgpa >= 8 %}avg
+                        {% else %}low{% endif %}">
+                            {{ "%.2f"|format(student.cgpa) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status">{{ user.status }}</span>
+                    </td>
+
+                    <td class="actions">
+                        {% if user.status == "active" %}
+                            <a href="/admin/student/{{ user.id }}/block" class="btn block">🚫</a>
+                        {% else %}
+                            <a href="/admin/student/{{ user.id }}/activate" class="btn edit">✅</a>
+                        {% endif %}
+
+                        <a href="/admin/student/{{ user.id }}/delete" class="btn delete">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(20px)';
+      setTimeout(() => flash.remove(), 500);
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>

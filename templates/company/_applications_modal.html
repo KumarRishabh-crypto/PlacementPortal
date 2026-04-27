@@ -1,0 +1,36 @@
+<div id="applications-{{ drive.id }}" class="modal">
+    <div class="modal-box">
+
+        <h3>Applications – {{ drive.job_title }}</h3>
+
+        {% if drive.applications %}
+            <table style="width:100%; margin-top:12px;">
+                <thead>
+                    <tr>
+                        <th align="left">Student</th>
+                        <th align="left">Branch</th>
+                        <th align="left">CGPA</th>
+                        <th align="left">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in drive.applications %}
+                    <tr>
+                        <td>{{ app.student.user.name }}</td>
+                        <td>{{ app.student.branch }}</td>
+                        <td>{{ app.student.cgpa }}</td>
+                        <td>{{ app.status }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="margin-top:10px;">No applications yet.</p>
+        {% endif %}
+
+        <div class="modal-actions">
+            <a href="#" class="btn-grey">Close</a>
+        </div>
+
+    </div>
+</div>

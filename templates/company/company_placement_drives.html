@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Company Placement Drives</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='company/company.css') }}">
+</head>
+
+<body>
+{% include "common/_flash.html" %}
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="logo">
+        <span class="icon">🏢</span>
+        <div>
+            <h3>Placement Portal</h3>
+            <p>Company Dashboard</p>
+        </div>
+    </div>
+
+    <div class="user">
+        <strong>{{ company.name }}</strong>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- ================= PAGE LAYOUT ================= -->
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h4>Navigation</h4>
+        <a href="/company/dashboard">Dashboard</a>
+        <a class="active" href="/company/placement-drives">Placement Drives</a>
+        <a href="/company/applications">Applications</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <div class="content-header">
+            <h2>Placement Drives</h2>
+            <a href="#create-drive" class="btn-green">+ Create New Drive</a>
+        </div>
+
+        {% for drive in drives %}
+        <div class="drive-card">
+
+            <h3>{{ drive.job_title }}</h3>
+            <p class="eligibility">{{ drive.eligibility }}</p>
+
+            <div class="meta">
+                <span>CGPA ≥ {{ drive.min_cgpa }}</span>
+                <span>Deadline: {{ drive.deadline }}</span>
+                <span>Created: {{ drive.created_at.strftime('%d %b %Y') }}</span>
+            </div>
+
+            <div class="actions">
+                <a href="#applications-{{ drive.id }}" class="btn-blue">👁 View Applications</a>
+                <a href="#edit-drive-{{ drive.id }}" class="btn-green-outline">✏️ Edit</a>
+                <a href="{{ url_for('company.close_drive', drive_id=drive.id) }}"
+                   class="btn-red-outline"
+                   onclick="return confirm('Close this drive?')">
+                    ❌ Close Drive
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </main>
+</div>
+
+<!-- ================= CREATE DRIVE MODAL ================= -->
+<div id="create-drive" class="modal">
+    <div class="modal-box">
+        <h3>Create New Placement Drive</h3>
+
+        <form method="POST" action="/company/placement-drives/create">
+            <label>Job Title</label>
+            <input name="job_title" required>
+
+            <label>Eligibility</label>
+            <input name="eligibility" required>
+
+            <label>Description</label>
+            <textarea name="job_description" required></textarea>
+
+            <label>MIN CGPA</label>
+            <textarea name="min_cgpa" required></textarea>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <div class="modal-actions">
+                <a href="#" class="btn-grey">Cancel</a>
+                <button class="btn-green">Create</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ================= DRIVE MODALS ================= -->
+{% for drive in drives %}
+
+<!-- EDIT MODAL -->
+<div id="edit-drive-{{ drive.id }}" class="modal">
+    <div class="modal-box">
+        <h3>Edit Drive</h3>
+
+        <form method="POST" action="{{ url_for('company.edit_drive', drive_id=drive.id) }}">
+            <label>Job Title</label>
+            <input name="job_title" value="{{ drive.job_title }}" required>
+
+            <label>Eligibility</label>
+            <input name="eligibility" value="{{ drive.eligibility }}">
+
+            <label>Min CGPA</label>
+            <input name="min_cgpa" value="{{ drive.min_cgpa or '' }}">
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" value="{{ drive.deadline }}">
+
+            <div class="modal-actions">
+                <a href="#" class="btn-grey">Cancel</a>
+                <button class="btn-green">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- APPLICATIONS MODAL -->
+<div id="applications-{{ drive.id }}" class="modal">
+    <div class="modal-box large">
+        <h3>Applications - {{ drive.job_title }}</h3>
+
+        {% for app in drive.applications %}
+        <h4> Name - Branch - CGPA - Year</h4>
+            <p>{{ app.student.user.name }} - {{ app.student.branch }} - {{ app.student.cgpa }} - {{ app.student.year }}</p>
+        {% else %}
+            <p>No applications yet</p>
+        {% endfor %}
+
+        <div class="modal-actions">
+            <a href="#" class="btn-grey">Close</a>
+        </div>
+    </div>
+</div>
+
+{% endfor %}
+
+<script>
+setTimeout(() => {
+  document.querySelectorAll('.flash').forEach(flash => {
+    flash.style.opacity = '0';
+    setTimeout(() => flash.remove(), 500);
+  });
+}, 3000);
+</script>
+
+</body>
+</html>
+ 

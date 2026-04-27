@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='common/flash.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='student/student.css') }}">
+</head>
+<body>
+{% include "common/_flash.html" %}
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    🎓 <strong>Placement Portal</strong>
+    <small>Student Dashboard</small>
+  </div>
+
+  <div>
+    <strong>{{ student.full_name }}</strong><br>
+    <small>Student</small>
+    <a href="/logout" class="logout-btn ms-3">Logout</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <aside class="sidebar">
+    <h3>Navigation</h3>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li class="active">Dashboard</li>
+      <li onclick="location.href='/student/drives'">Placement Drives</li>
+      <li onclick="location.href='/student/applications'">My Applications</li>
+      <li onclick="location.href='/student/profile'">Profile</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <section class="profile-card">
+      <h2>{{ user.name }}</h2>
+      <p>{{ student.roll_no }} • {{ student.branch }} • CGPA: {{ student.cgpa }}</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h4>Applied Drives</h4>
+        <span>{{ applied }}</span>
+      </div>
+      <div class="stat-card">
+        <h4>Shortlisted</h4>
+        <span>{{ shortlisted }}</span>
+      </div>
+      <div class="stat-card">
+        <h4>Selected</h4>
+        <span>{{ selected }}</span>
+      </div>
+    </section>
+
+    <section class="applications">
+      <h3>Recent Applications</h3>
+
+      {% for app in applications %}
+        <div class="application-item">
+          <strong>Application #{{ app.id }}</strong><br>
+          Drive ID: {{ app.drive_id }}<br>
+          Applied: {{ app.applied_at.strftime('%d/%m/%Y') }}<br>
+          <span class="status {{ app.status }}">{{ app.status }}</span>
+        </div>
+      {% else %}
+        <p>No applications yet.</p>
+      {% endfor %}
+    </section>
+
+  </main>
+</div>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(flash => {
+      flash.style.opacity = '0';
+      flash.style.transform = 'translateX(20px)';
+      setTimeout(() => flash.remove(), 500);
+    });
+  }, 3000);
+</script>
+
+</body>
+</html>
